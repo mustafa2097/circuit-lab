@@ -1,0 +1,439 @@
+{
+  "id": "ld-q1-chemical-beacon-fan-ton5s",
+  "title": "Chemical Storage Beacon + Fan (TON 5s)",
+  "titleAr": "غرفة كيميائية — منارة ومروحة بتأخير 5 ثوانٍ",
+  "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+  "page": "TON exercises Q1",
+  "purpose": "منارة تحذير فوراً ثم مروحة شفط بعد 5 ثوانٍ بمؤقت TON",
+  "components": [
+    {
+      "id": "L1",
+      "type": "RAIL_L",
+      "label": "L1",
+      "ports": [
+        {
+          "id": "out",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 20,
+        "y": 20
+      },
+      "targetPosition": {
+        "x": 30,
+        "y": 30
+      }
+    },
+    {
+      "id": "L2",
+      "type": "RAIL_R",
+      "label": "L2",
+      "ports": [
+        {
+          "id": "in",
+          "side": "left"
+        }
+      ],
+      "trayPosition": {
+        "x": 20,
+        "y": 200
+      },
+      "targetPosition": {
+        "x": 800,
+        "y": 30
+      }
+    },
+    {
+      "id": "start",
+      "type": "PB_NO",
+      "label": "START",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 320
+      },
+      "targetPosition": {
+        "x": 140,
+        "y": 50
+      },
+      "signal": "start"
+    },
+    {
+      "id": "stop",
+      "type": "PB_NC",
+      "label": "STOP",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 400
+      },
+      "targetPosition": {
+        "x": 280,
+        "y": 90
+      },
+      "signal": "stop"
+    },
+    {
+      "id": "seal",
+      "type": "CONTACT_NO",
+      "label": "CR1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 480
+      },
+      "targetPosition": {
+        "x": 140,
+        "y": 140
+      },
+      "monitors": "CR1"
+    },
+    {
+      "id": "CR1",
+      "type": "COIL",
+      "label": "CR1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 560
+      },
+      "targetPosition": {
+        "x": 480,
+        "y": 90
+      },
+      "signal": "CR1"
+    },
+    {
+      "id": "cr1a",
+      "type": "CONTACT_NO",
+      "label": "CR1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 180,
+        "y": 320
+      },
+      "targetPosition": {
+        "x": 140,
+        "y": 230
+      },
+      "monitors": "CR1"
+    },
+    {
+      "id": "Beacon",
+      "type": "LAMP",
+      "label": "Beacon",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 180,
+        "y": 400
+      },
+      "targetPosition": {
+        "x": 360,
+        "y": 230
+      },
+      "signal": "Beacon"
+    },
+    {
+      "id": "cr1b",
+      "type": "CONTACT_NO",
+      "label": "CR1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 180,
+        "y": 480
+      },
+      "targetPosition": {
+        "x": 140,
+        "y": 360
+      },
+      "monitors": "CR1"
+    },
+    {
+      "id": "T1",
+      "type": "TON",
+      "label": "TON 5s",
+      "ports": [
+        {
+          "id": "IN",
+          "side": "left"
+        },
+        {
+          "id": "Q",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 180,
+        "y": 560
+      },
+      "targetPosition": {
+        "x": 320,
+        "y": 360
+      },
+      "signal": "T1",
+      "preset": 5000
+    },
+    {
+      "id": "t1no",
+      "type": "CONTACT_NO",
+      "label": "T1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 320,
+        "y": 320
+      },
+      "targetPosition": {
+        "x": 140,
+        "y": 490
+      },
+      "monitors": "T1"
+    },
+    {
+      "id": "Fan",
+      "type": "COIL",
+      "label": "Fan",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 320,
+        "y": 400
+      },
+      "targetPosition": {
+        "x": 360,
+        "y": 490
+      },
+      "signal": "Fan"
+    }
+  ],
+  "referenceWires": [
+    {
+      "id": "a1",
+      "from": "L1.out",
+      "to": "start.L"
+    },
+    {
+      "id": "a2",
+      "from": "L1.out",
+      "to": "seal.L"
+    },
+    {
+      "id": "a3",
+      "from": "start.R",
+      "to": "stop.L"
+    },
+    {
+      "id": "a4",
+      "from": "seal.R",
+      "to": "stop.L"
+    },
+    {
+      "id": "a5",
+      "from": "stop.R",
+      "to": "CR1.L"
+    },
+    {
+      "id": "a6",
+      "from": "CR1.R",
+      "to": "L2.in"
+    },
+    {
+      "id": "b1",
+      "from": "L1.out",
+      "to": "cr1a.L"
+    },
+    {
+      "id": "b2",
+      "from": "cr1a.R",
+      "to": "Beacon.L"
+    },
+    {
+      "id": "b3",
+      "from": "Beacon.R",
+      "to": "L2.in"
+    },
+    {
+      "id": "c1",
+      "from": "L1.out",
+      "to": "cr1b.L"
+    },
+    {
+      "id": "c2",
+      "from": "cr1b.R",
+      "to": "T1.IN"
+    },
+    {
+      "id": "c3",
+      "from": "T1.Q",
+      "to": "L2.in"
+    },
+    {
+      "id": "d1",
+      "from": "L1.out",
+      "to": "t1no.L"
+    },
+    {
+      "id": "d2",
+      "from": "t1no.R",
+      "to": "Fan.L"
+    },
+    {
+      "id": "d3",
+      "from": "Fan.R",
+      "to": "L2.in"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "قفل CR1",
+      "detail": "START // CR1 ثم STOP ثم CR1",
+      "wireId": "a1",
+      "from": "L1.out",
+      "to": "start.L"
+    },
+    {
+      "id": "s2",
+      "title": "المنارة",
+      "detail": "CR1 يشغّل Beacon فوراً",
+      "wireId": "b1",
+      "from": "L1.out",
+      "to": "cr1a.L"
+    },
+    {
+      "id": "s3",
+      "title": "مؤقت 5s",
+      "detail": "CR1 يغذي TON 5s",
+      "wireId": "c1",
+      "from": "L1.out",
+      "to": "cr1b.L"
+    },
+    {
+      "id": "s4",
+      "title": "المروحة",
+      "detail": "بعد T1 تعمل Exhaust Fan",
+      "wireId": "d1",
+      "from": "L1.out",
+      "to": "t1no.L"
+    }
+  ],
+  "simulation": {
+    "inputs": [
+      {
+        "id": "start",
+        "label": "START",
+        "kind": "momentary"
+      },
+      {
+        "id": "stop",
+        "label": "STOP",
+        "kind": "momentary"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "CR1",
+        "label": "CR1",
+        "kind": "coil"
+      },
+      {
+        "id": "Beacon",
+        "label": "Beacon",
+        "kind": "lamp"
+      },
+      {
+        "id": "T1",
+        "label": "T1",
+        "kind": "timer"
+      },
+      {
+        "id": "Fan",
+        "label": "Fan",
+        "kind": "coil"
+      }
+    ],
+    "tickMs": 50,
+    "description": "عند START: منارة فوراً، وبعد 5 ثوانٍ تعمل المروحة."
+  },
+  "referenceImage": "/refs/ld-q1-chemical-beacon-fan-ton5s.png"
+}
