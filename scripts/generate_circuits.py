@@ -1763,6 +1763,180 @@ def c_kl_kr():
     }
 
 
+def c_chemical_beacon_fan():
+    """Q1: START → Beacon immediate; Exhaust Fan after TON 5s."""
+    comps = [
+        comp("L1", "RAIL_L", "L1", 20, 20, 30, 30, ports=[{"id": "out", "side": "right"}]),
+        comp("L2", "RAIL_R", "L2", 20, 200, 800, 30, ports=[{"id": "in", "side": "left"}]),
+        comp("start", "PB_NO", "START", 40, 320, 140, 50, signal="start"),
+        comp("stop", "PB_NC", "STOP", 40, 400, 280, 90, signal="stop"),
+        comp("seal", "CONTACT_NO", "CR1", 40, 480, 140, 140, monitors="CR1"),
+        comp("CR1", "COIL", "CR1", 40, 560, 480, 90, signal="CR1"),
+        comp("cr1a", "CONTACT_NO", "CR1", 180, 320, 140, 230, monitors="CR1"),
+        comp("Beacon", "LAMP", "Beacon", 180, 400, 360, 230, signal="Beacon"),
+        comp("cr1b", "CONTACT_NO", "CR1", 180, 480, 140, 360, monitors="CR1"),
+        comp("T1", "TON", "TON 5s", 180, 560, 320, 360, signal="T1", preset=5000, ports=ports_lr("IN", "Q")),
+        comp("t1no", "CONTACT_NO", "T1", 320, 320, 140, 490, monitors="T1"),
+        comp("Fan", "COIL", "Fan", 320, 400, 360, 490, signal="Fan"),
+    ]
+    wires = [
+        wire("a1", "L1.out", "start.L"),
+        wire("a2", "L1.out", "seal.L"),
+        wire("a3", "start.R", "stop.L"),
+        wire("a4", "seal.R", "stop.L"),
+        wire("a5", "stop.R", "CR1.L"),
+        wire("a6", "CR1.R", "L2.in"),
+        wire("b1", "L1.out", "cr1a.L"),
+        wire("b2", "cr1a.R", "Beacon.L"),
+        wire("b3", "Beacon.R", "L2.in"),
+        wire("c1", "L1.out", "cr1b.L"),
+        wire("c2", "cr1b.R", "T1.IN"),
+        wire("c3", "T1.Q", "L2.in"),
+        wire("d1", "L1.out", "t1no.L"),
+        wire("d2", "t1no.R", "Fan.L"),
+        wire("d3", "Fan.R", "L2.in"),
+    ]
+    steps = [
+        step("s1", "قفل CR1", "START // CR1 ثم STOP ثم CR1", "a1", "L1.out", "start.L"),
+        step("s2", "المنارة", "CR1 يشغّل Beacon فوراً", "b1", "L1.out", "cr1a.L"),
+        step("s3", "مؤقت 5s", "CR1 يغذي TON 5s", "c1", "L1.out", "cr1b.L"),
+        step("s4", "المروحة", "بعد T1 تعمل Exhaust Fan", "d1", "L1.out", "t1no.L"),
+    ]
+    return {
+        "id": "ld-q1-chemical-beacon-fan-ton5s",
+        "title": "Chemical Storage Beacon + Fan (TON 5s)",
+        "titleAr": "غرفة كيميائية — منارة ومروحة بتأخير 5 ثوانٍ",
+        "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+        "page": "TON exercises Q1",
+        "purpose": "منارة تحذير فوراً ثم مروحة شفط بعد 5 ثوانٍ بمؤقت TON",
+        "components": comps,
+        "referenceWires": wires,
+        "steps": steps,
+        "simulation": {
+            "inputs": [
+                {"id": "start", "label": "START", "kind": "momentary"},
+                {"id": "stop", "label": "STOP", "kind": "momentary"},
+            ],
+            "outputs": [
+                {"id": "CR1", "label": "CR1", "kind": "coil"},
+                {"id": "Beacon", "label": "Beacon", "kind": "lamp"},
+                {"id": "T1", "label": "T1", "kind": "timer"},
+                {"id": "Fan", "label": "Fan", "kind": "coil"},
+            ],
+            "tickMs": 50,
+            "description": "عند START: منارة فوراً، وبعد 5 ثوانٍ تعمل المروحة.",
+        },
+        "referenceImage": "/refs/ld-q1-chemical-beacon-fan-ton5s.png",
+    }
+
+
+def c_industrial_mixer_ton7():
+    """Q2: START → safety delay 7s → Mixer."""
+    comps = [
+        comp("L1", "RAIL_L", "L1", 20, 20, 30, 30, ports=[{"id": "out", "side": "right"}]),
+        comp("L2", "RAIL_R", "L2", 20, 200, 800, 30, ports=[{"id": "in", "side": "left"}]),
+        comp("start", "PB_NO", "START", 40, 320, 140, 50, signal="start"),
+        comp("stop", "PB_NC", "STOP", 40, 400, 280, 90, signal="stop"),
+        comp("seal", "CONTACT_NO", "CR1", 40, 480, 140, 140, monitors="CR1"),
+        comp("CR1", "COIL", "CR1", 40, 560, 480, 90, signal="CR1"),
+        comp("cr1a", "CONTACT_NO", "CR1", 180, 320, 140, 250, monitors="CR1"),
+        comp("T1", "TON", "TON 7s", 180, 400, 320, 250, signal="T1", preset=7000, ports=ports_lr("IN", "Q")),
+        comp("t1no", "CONTACT_NO", "T1", 180, 480, 140, 400, monitors="T1"),
+        comp("Mixer", "COIL", "Mixer", 180, 560, 360, 400, signal="Mixer"),
+    ]
+    wires = [
+        wire("a1", "L1.out", "start.L"),
+        wire("a2", "L1.out", "seal.L"),
+        wire("a3", "start.R", "stop.L"),
+        wire("a4", "seal.R", "stop.L"),
+        wire("a5", "stop.R", "CR1.L"),
+        wire("a6", "CR1.R", "L2.in"),
+        wire("b1", "L1.out", "cr1a.L"),
+        wire("b2", "cr1a.R", "T1.IN"),
+        wire("b3", "T1.Q", "L2.in"),
+        wire("c1", "L1.out", "t1no.L"),
+        wire("c2", "t1no.R", "Mixer.L"),
+        wire("c3", "Mixer.R", "L2.in"),
+    ]
+    steps = [
+        step("s1", "قفل CR1", "START // CR1 ثم STOP ثم CR1", "a1", "L1.out", "start.L"),
+        step("s2", "تأخير 7s", "CR1 يغذي TON 7s", "b1", "L1.out", "cr1a.L"),
+        step("s3", "الخلاط", "بعد T1 يعمل Mixer", "c1", "L1.out", "t1no.L"),
+    ]
+    return {
+        "id": "ld-q2-industrial-mixer-ton7s",
+        "title": "Industrial Mixer Safety Delay (TON 7s)",
+        "titleAr": "خلاط صناعي — تأخير أمان 7 ثوانٍ",
+        "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+        "page": "TON exercises Q2",
+        "purpose": "تأخير 7 ثوانٍ قبل تشغيل الخلاط لإغلاق حاجز الأمان",
+        "components": comps,
+        "referenceWires": wires,
+        "steps": steps,
+        "simulation": {
+            "inputs": [
+                {"id": "start", "label": "START", "kind": "momentary"},
+                {"id": "stop", "label": "STOP", "kind": "momentary"},
+            ],
+            "outputs": [
+                {"id": "CR1", "label": "CR1", "kind": "coil"},
+                {"id": "T1", "label": "T1", "kind": "timer"},
+                {"id": "Mixer", "label": "Mixer", "kind": "coil"},
+            ],
+            "tickMs": 50,
+            "description": "عند START يبدأ العد 7 ثوانٍ ثم يعمل الخلاط.",
+        },
+        "referenceImage": "/refs/ld-q2-industrial-mixer-ton7s.png",
+    }
+
+
+def c_water_treatment_pump_ton10():
+    """Q3: High-level sensor → TON 10s → Supply Pump (anti-chatter)."""
+    comps = [
+        comp("L1", "RAIL_L", "L1", 20, 20, 30, 30, ports=[{"id": "out", "side": "right"}]),
+        comp("L2", "RAIL_R", "L2", 20, 200, 760, 30, ports=[{"id": "in", "side": "left"}]),
+        comp("HighLvl", "SENSOR", "HighLvl", 40, 320, 160, 80, signal="HighLvl"),
+        comp("T1", "TON", "TON 10s", 40, 400, 360, 80, signal="T1", preset=10000, ports=ports_lr("IN", "Q")),
+        comp("t1no", "CONTACT_NO", "T1", 40, 480, 160, 240, monitors="T1"),
+        comp("Pump", "COIL", "Pump", 40, 560, 360, 240, signal="Pump"),
+    ]
+    wires = [
+        wire("a1", "L1.out", "HighLvl.L"),
+        wire("a2", "HighLvl.R", "T1.IN"),
+        wire("a3", "T1.Q", "L2.in"),
+        wire("b1", "L1.out", "t1no.L"),
+        wire("b2", "t1no.R", "Pump.L"),
+        wire("b3", "Pump.R", "L2.in"),
+    ]
+    steps = [
+        step("s1", "مؤقت الاستقرار", "HighLvl يغذي TON 10s", "a1", "L1.out", "HighLvl.L"),
+        step("s2", "المضخة", "بعد T1 تعمل Supply Pump", "b1", "L1.out", "t1no.L"),
+    ]
+    return {
+        "id": "ld-q3-water-treatment-pump-ton10s",
+        "title": "Water Treatment Pump Anti-Chatter (TON 10s)",
+        "titleAr": "محطة مياه — مضخة بعد استقرار 10 ثوانٍ",
+        "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+        "page": "TON exercises Q3",
+        "purpose": "تشغيل المضخة بعد 10 ثوانٍ من حساس المستوى العالي لمنع التذبذب",
+        "components": comps,
+        "referenceWires": wires,
+        "steps": steps,
+        "simulation": {
+            "inputs": [
+                {"id": "HighLvl", "label": "High Level", "kind": "toggle"},
+            ],
+            "outputs": [
+                {"id": "T1", "label": "T1", "kind": "timer"},
+                {"id": "Pump", "label": "Pump", "kind": "coil"},
+            ],
+            "tickMs": 50,
+            "description": "فعّل High Level واستمر 10 ثوانٍ حتى تعمل المضخة. أي انقطاع يعيد العد.",
+        },
+        "referenceImage": "/refs/ld-q3-water-treatment-pump-ton10s.png",
+    }
+
+
 def main():
     circuits = [
         c_start_stop_latched(),
@@ -1803,6 +1977,9 @@ def main():
         c_thermostat(),
         c_tof_interlock(),
         c_kl_kr(),
+        c_chemical_beacon_fan(),
+        c_industrial_mixer_ton7(),
+        c_water_treatment_pump_ton10(),
     ]
 
     # Fix square wave clone id/title

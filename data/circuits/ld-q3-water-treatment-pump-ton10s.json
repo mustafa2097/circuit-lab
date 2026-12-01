@@ -1,0 +1,219 @@
+{
+  "id": "ld-q3-water-treatment-pump-ton10s",
+  "title": "Water Treatment Pump Anti-Chatter (TON 10s)",
+  "titleAr": "محطة مياه — مضخة بعد استقرار 10 ثوانٍ",
+  "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+  "page": "TON exercises Q3",
+  "purpose": "تشغيل المضخة بعد 10 ثوانٍ من حساس المستوى العالي لمنع التذبذب",
+  "components": [
+    {
+      "id": "L1",
+      "type": "RAIL_L",
+      "label": "L1",
+      "ports": [
+        {
+          "id": "out",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 20,
+        "y": 20
+      },
+      "targetPosition": {
+        "x": 30,
+        "y": 30
+      }
+    },
+    {
+      "id": "L2",
+      "type": "RAIL_R",
+      "label": "L2",
+      "ports": [
+        {
+          "id": "in",
+          "side": "left"
+        }
+      ],
+      "trayPosition": {
+        "x": 20,
+        "y": 200
+      },
+      "targetPosition": {
+        "x": 760,
+        "y": 30
+      }
+    },
+    {
+      "id": "HighLvl",
+      "type": "SENSOR",
+      "label": "HighLvl",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 320
+      },
+      "targetPosition": {
+        "x": 160,
+        "y": 80
+      },
+      "signal": "HighLvl"
+    },
+    {
+      "id": "T1",
+      "type": "TON",
+      "label": "TON 10s",
+      "ports": [
+        {
+          "id": "IN",
+          "side": "left"
+        },
+        {
+          "id": "Q",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 400
+      },
+      "targetPosition": {
+        "x": 360,
+        "y": 80
+      },
+      "signal": "T1",
+      "preset": 10000
+    },
+    {
+      "id": "t1no",
+      "type": "CONTACT_NO",
+      "label": "T1",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 480
+      },
+      "targetPosition": {
+        "x": 160,
+        "y": 240
+      },
+      "monitors": "T1"
+    },
+    {
+      "id": "Pump",
+      "type": "COIL",
+      "label": "Pump",
+      "ports": [
+        {
+          "id": "L",
+          "side": "left"
+        },
+        {
+          "id": "R",
+          "side": "right"
+        }
+      ],
+      "trayPosition": {
+        "x": 40,
+        "y": 560
+      },
+      "targetPosition": {
+        "x": 360,
+        "y": 240
+      },
+      "signal": "Pump"
+    }
+  ],
+  "referenceWires": [
+    {
+      "id": "a1",
+      "from": "L1.out",
+      "to": "HighLvl.L"
+    },
+    {
+      "id": "a2",
+      "from": "HighLvl.R",
+      "to": "T1.IN"
+    },
+    {
+      "id": "a3",
+      "from": "T1.Q",
+      "to": "L2.in"
+    },
+    {
+      "id": "b1",
+      "from": "L1.out",
+      "to": "t1no.L"
+    },
+    {
+      "id": "b2",
+      "from": "t1no.R",
+      "to": "Pump.L"
+    },
+    {
+      "id": "b3",
+      "from": "Pump.R",
+      "to": "L2.in"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "مؤقت الاستقرار",
+      "detail": "HighLvl يغذي TON 10s",
+      "wireId": "a1",
+      "from": "L1.out",
+      "to": "HighLvl.L"
+    },
+    {
+      "id": "s2",
+      "title": "المضخة",
+      "detail": "بعد T1 تعمل Supply Pump",
+      "wireId": "b1",
+      "from": "L1.out",
+      "to": "t1no.L"
+    }
+  ],
+  "simulation": {
+    "inputs": [
+      {
+        "id": "HighLvl",
+        "label": "High Level",
+        "kind": "toggle"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "T1",
+        "label": "T1",
+        "kind": "timer"
+      },
+      {
+        "id": "Pump",
+        "label": "Pump",
+        "kind": "coil"
+      }
+    ],
+    "tickMs": 50,
+    "description": "فعّل High Level واستمر 10 ثوانٍ حتى تعمل المضخة. أي انقطاع يعيد العد."
+  },
+  "referenceImage": "/refs/ld-q3-water-treatment-pump-ton10s.png"
+}

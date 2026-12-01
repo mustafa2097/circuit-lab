@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "total": 46,
-  "active": 34,
+  "total": 49,
+  "active": 37,
   "skipped": 12,
   "circuits": [
     {
@@ -647,6 +647,48 @@
       "skipped": false,
       "skipReason": null,
       "dataFile": "circuits/cr-kl-kr-interlocked-actuator-control.json"
+    },
+    {
+      "id": "ld-q1-chemical-beacon-fan-ton5s",
+      "title": "Chemical Storage Beacon + Fan (TON 5s)",
+      "titleAr": "غرفة كيميائية — منارة ومروحة بتأخير 5 ثوانٍ",
+      "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+      "page": "TON exercises Q1",
+      "category": "دائرة PLC",
+      "kind": "TON — منارة فورية ومروحة متأخرة",
+      "purpose": "منارة تحذير فوراً ثم مروحة شفط بعد 5 ثوانٍ بمؤقت TON",
+      "slug": "ld-q1-chemical-beacon-fan-ton5s",
+      "skipped": false,
+      "skipReason": null,
+      "dataFile": "circuits/ld-q1-chemical-beacon-fan-ton5s.json"
+    },
+    {
+      "id": "ld-q2-industrial-mixer-ton7s",
+      "title": "Industrial Mixer Safety Delay (TON 7s)",
+      "titleAr": "خلاط صناعي — تأخير أمان 7 ثوانٍ",
+      "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+      "page": "TON exercises Q2",
+      "category": "دائرة PLC",
+      "kind": "TON — تأخير أمان قبل الخلاط",
+      "purpose": "تأخير 7 ثوانٍ قبل تشغيل الخلاط لإغلاق حاجز الأمان",
+      "slug": "ld-q2-industrial-mixer-ton7s",
+      "skipped": false,
+      "skipReason": null,
+      "dataFile": "circuits/ld-q2-industrial-mixer-ton7s.json"
+    },
+    {
+      "id": "ld-q3-water-treatment-pump-ton10s",
+      "title": "Water Treatment Pump Anti-Chatter (TON 10s)",
+      "titleAr": "محطة مياه — مضخة بعد استقرار 10 ثوانٍ",
+      "sourceFile": "3 - Timers and Counters in PLC Based Control.ppt",
+      "page": "TON exercises Q3",
+      "category": "دائرة PLC",
+      "kind": "TON — منع تذبذب مضخة المستوى",
+      "purpose": "تشغيل المضخة بعد 10 ثوانٍ من حساس المستوى العالي لمنع التذبذب",
+      "slug": "ld-q3-water-treatment-pump-ton10s",
+      "skipped": false,
+      "skipReason": null,
+      "dataFile": "circuits/ld-q3-water-treatment-pump-ton10s.json"
     }
   ]
 }
